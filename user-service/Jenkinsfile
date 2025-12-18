@@ -12,7 +12,9 @@ pipeline {
         stage('Build User Service') {
             steps {
                 echo 'Building user-service'
-                bat 'mvn clean package -DskipTests'
+                dir('user-service') {
+                    bat 'mvn clean package -DskipTests'
+                }
             }
         }
     }
