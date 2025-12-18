@@ -1,0 +1,28 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                echo 'Code already checked out from GitHub'
+            }
+        }
+
+        stage('Build User Service') {
+            steps {
+                echo 'Building user-service'
+                bat 'mvn clean package -DskipTests'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'User Service build SUCCESS'
+        }
+        failure {
+            echo 'User Service build FAILED'
+        }
+    }
+}
